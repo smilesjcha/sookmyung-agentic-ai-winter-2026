@@ -23,6 +23,8 @@ AI 코딩 에이전트와 함께 문제를 정의하고, 기획·설계를 작�
 - [하네스 엔지니어링 가이드](docs/harness-engineering.md)
 - [설치·개발·실행 가이드](docs/setup.md)
 - [기획·설계 문서 템플릿](templates/README.md)
+- [Word 강의계획서](exports/winter-2026-curriculum.docx)
+- [PDF 강의계획서](exports/winter-2026-curriculum.pdf)
 - [Excel 강의계획서](exports/winter-2026-curriculum.xlsx)
 
 ## 시간 기준
