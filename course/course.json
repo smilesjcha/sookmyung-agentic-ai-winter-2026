@@ -1,0 +1,82 @@
+{
+  "title": "에이전틱AI실습프로젝트",
+  "subtitle": "AI 코딩 에이전트와 하네스 엔지니어링으로 만드는 AI 서비스",
+  "period": {"start": "2026-12-22", "end": "2027-01-13", "timezone": "Asia/Seoul"},
+  "credits": 3,
+  "vod_minutes": 120,
+  "vod_units": 4,
+  "lab_units": 8,
+  "lab_unit_minutes": 50,
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "문제 발견과 Agent 기초 구현",
+      "lab_date": "2026-12-26",
+      "lab_title": "환경 구축부터 RAG·Agent 첫 동작까지",
+      "entry": "VOD 01~03 수강, 해결 후보 3개, 개발환경 사전점검",
+      "exit": "핵심 흐름의 baseline, Product Thesis, Roadmap v0.1, Golden Set 5개, 첫 실행 로그",
+      "videos": [
+        {"id": "V01", "date": "2026-12-22", "title": "Agentic AI 제품 라이프사이클과 문제 선정", "chapters": ["산업 프로젝트의 문제·사용자·가치와 PoC·MVP의 차이", "Workflow·Agent·Tool의 구분과 자율성 수준", "Roadmap·2-Pager·PRD·HLD·LLD·ADR의 연결", "해결 후보 3개 비교와 검증 가능한 Product Thesis"], "mission": "후보 3개의 사용자·현재 대안·기대 가치·데이터 접근성을 비교하고 한 개를 선택한다.", "lab_link": "L1 7~8차시: 주제 선정과 baseline 계획"},
+        {"id": "V02", "date": "2026-12-23", "title": "Context Engineering과 구조화 출력", "chapters": ["Instruction·Example·검색 문맥·Memory의 역할", "JSON Schema·출력 검증·도구 입력 계약", "Prompt Versioning·Context Budget·오류 처리", "AI 코딩 에이전트의 Plan→Implement→Test→Review와 저장소 안내문"], "mission": "핵심 입력·출력 Schema와 정상·오류 예시 각 1개를 작성한다.", "lab_link": "L1 1~3차시: 환경·코딩 도구·출력 검증"},
+        {"id": "V03", "date": "2026-12-24", "title": "RAG·Memory·Tool Use와 MCP", "chapters": ["로컬 문서 수집·분할·검색·출처 표기와 RAG 평가", "Session State·Memory·지식 저장소의 차이", "Agent Loop·Tool Registry·Max Step·Timeout·Human Approval", "MCP의 도구 연결과 직접 함수 호출의 선택 기준"], "mission": "사용할 문서 또는 합성 데이터 5건과 읽기 전용 도구 1개의 계약을 준비한다.", "lab_link": "L1 4~6차시: 검색·도구·Agent Loop"}
+      ],
+      "labs": [
+        {"slot": 1, "title": "환경과 저장소", "code": "Python venv, Git, sample 실행, Mock Provider와 환경변수 점검", "mission": "개인 저장소와 README 실행 절차 작성", "output": "재현 가능한 로컬 실행"},
+        {"slot": 2, "title": "Claude Code·Codex CLI 개발 루프", "code": "AGENTS.md·CLAUDE.md와 작업 경계 읽기, 작은 변경·테스트·diff 확인", "mission": "첫 기능을 acceptance criterion 1개로 한정", "output": "작업 계획과 첫 커밋"},
+        {"slot": 3, "title": "구조화 출력", "code": "입출력 Schema와 잘못된 인자 검증", "mission": "프로젝트 입력·출력 계약 초안", "output": "정상·오류 테스트"},
+        {"slot": 4, "title": "검색과 RAG baseline", "code": "합성 문서의 로컬 lexical 검색과 출처 ID 반환, 생성 연결 지점 확인", "mission": "개인 데이터로 검색 3건 비교", "output": "검색 baseline과 출처"},
+        {"slot": 5, "title": "도구 연결", "code": "읽기 전용 Tool Registry와 allowlist; MCP 연동은 선택 확장", "mission": "도구의 인자·반환값·실패 조건 정의", "output": "Tool Contract"},
+        {"slot": 6, "title": "제한된 Agent Loop", "code": "Max Step·경과시간 검사·retry 예산·trace·실패 응답", "mission": "본인 핵심 흐름에서 정상·실패 실행", "output": "첫 실행 trace"},
+        {"slot": 7, "title": "문제와 범위 선정", "code": "baseline 평가 결과 읽기", "mission": "후보 3개 비교, Product Thesis와 Roadmap v0.1", "output": "핵심 사용자 시나리오 1개"},
+        {"slot": 8, "title": "시연과 인수인계", "code": "Golden Set 5개 실행과 git diff 확인", "mission": "baseline 시연, 다음 작업과 실패 원인 기록", "output": "baseline·Roadmap·진행 기록"}
+      ]
+    },
+    {
+      "week": 2,
+      "theme": "기획·평가·설계를 실행 가능한 명세로 전환",
+      "lab_date": "2027-01-02",
+      "lab_title": "중간 프로젝트 정의 심사와 첫 기능 구현",
+      "entry": "VOD 04~06 수강, 1주차 baseline과 문제 정의",
+      "exit": "Roadmap·2-Pager·PRD v1.0, HLD, 핵심 LLD, ADR 1건, Golden Set 10개, 첫 vertical slice",
+      "videos": [
+        {"id": "V04", "date": "2026-12-28", "title": "Roadmap·2-Pager·PRD와 제품 의사결정", "chapters": ["임원에게 설명하는 문제 근거·가치·의사결정 요청", "Roadmap의 Now·Next·Later와 한 학기 MVP 범위", "PRD의 사용자 여정·기능·제외 범위·NFR", "Requirement ID·Acceptance Criteria·평가 Task의 추적성"], "mission": "2-Pager 초안과 요구사항 3개·제외 범위 3개를 작성한다.", "lab_link": "L2 1~3차시: 제품 문서와 평가 기준"},
+        {"id": "V05", "date": "2026-12-29", "title": "평가 우선 개발과 모델 전략·로컬 파인튜닝", "chapters": ["Golden Set·Task Success·deterministic grader·사람 평가", "Prompt·RAG·Fine-tuning·Agent의 적용 판단", "SFT·LoRA·QLoRA·DPO·합성 데이터와 데이터 분리", "MLX-LM 또는 PEFT·TRL의 로컬 sanity run과 baseline 비교"], "mission": "Golden Set 10개와 모델 전략을 작성한다. 학습 필요 시 데이터 validator와 저스텝 설정을 준비한다.", "lab_link": "L2 3~4차시: 평가 데이터와 타당성 실험"},
+        {"id": "V06", "date": "2026-12-30", "title": "HLD·LLD·ADR와 하네스 엔지니어링", "chapters": ["HLD의 컴포넌트·데이터 흐름·신뢰 경계", "LLD의 API·상태·오류·retry·멱등성", "ADR의 대안·선택·결과와 요구사항 변경", "Context·Environment·Tools·State·Evaluation·Checkpoint로 구성하는 하네스"], "mission": "HLD 1장, 핵심 LLD, ADR 1건, 작업 목록과 인수인계 기록을 준비한다.", "lab_link": "L2 5~8차시: 설계 심사와 첫 기능 구현"}
+      ],
+      "labs": [
+        {"slot": 1, "title": "Roadmap과 2-Pager", "code": "baseline 결과를 제품 근거에 연결", "mission": "가치·대상 사용자·의사결정 요청 정리", "output": "2-Pager v1.0"},
+        {"slot": 2, "title": "PRD와 범위 확정", "code": "입출력 Schema를 요구사항에 연결", "mission": "핵심 시나리오·제외 범위·NFR 작성", "output": "PRD v1.0 초안"},
+        {"slot": 3, "title": "평가 계약", "code": "Golden Set 10개, 정상·실패·권한 거부 평가", "mission": "Acceptance Criterion과 Task ID 연결", "output": "평가 계획과 baseline"},
+        {"slot": 4, "title": "기술 타당성 검증", "code": "RAG·Prompt 비교 또는 로컬 데이터 validator·LoRA sanity run; 장시간 학습은 제공 adapter 분석", "mission": "선택 기술의 근거와 제약 기록", "output": "모델 전략과 실험 증거"},
+        {"slot": 5, "title": "HLD·LLD·ADR", "code": "컴포넌트·도구 계약·상태 전이 검토", "mission": "HLD·핵심 LLD·ADR-001 작성", "output": "개발 가능한 설계 패키지"},
+        {"slot": 6, "title": "중간 프로젝트 심사", "code": "문서와 평가 Task의 일치 확인", "mission": "3분 제안·2분 피드백, Go·조건부 Go·범위 조정", "output": "심사 피드백"},
+        {"slot": 7, "title": "피드백 반영과 기능 구현", "code": "명세에서 첫 vertical slice 구현", "mission": "UI/CLI→핵심 AI 처리→결과의 한 흐름 연결", "output": "첫 기능과 테스트"},
+        {"slot": 8, "title": "개발 인수인계", "code": "테스트·diff·feature list 갱신", "mission": "중간 제출 패키지 확정, 3주차 작업 분해", "output": "중간 제출본과 checkpoint"}
+      ]
+    },
+    {
+      "week": 3,
+      "theme": "소프트웨어 완성·운영 검증·데모",
+      "lab_date": "2027-01-09",
+      "lab_title": "MVP 개발 스프린트와 기말 데모데이",
+      "entry": "VOD 07~09 수강, 중간 심사 반영본, 첫 기능 구현과 실행 로그",
+      "exit": "로컬 MVP, 평가·trace·설계 문서, README, 3분 데모 영상, 최종 후보 태그",
+      "videos": [
+        {"id": "V07", "date": "2027-01-04", "title": "Spec 기반 구현과 AI 코딩 에이전트의 검증 루프", "chapters": ["PRD→HLD·LLD→Feature→Test의 개발 순서", "AGENTS.md·CLAUDE.md·작업 목록·재개 문맥", "단위·통합·회귀 테스트와 코드 diff 검토", "CLI·로컬 API·UI 연결과 세션 checkpoint"], "mission": "첫 기능을 실행하고 테스트 결과·다음 작업·막힌 지점을 기록한다.", "lab_link": "L3 1~3차시: 핵심 흐름 완성과 통합"},
+        {"id": "V08", "date": "2027-01-05", "title": "AgentOps·Multi-Agent·보안과 신뢰성", "chapters": ["상태·trace·prompt·model·dataset 버전과 실패 분석", "단일 Agent·Router·Handoff·Multi-Agent·A2A 비교", "Prompt Injection·권한 최소화·도구 검증·승인", "Timeout·retry·step·비용 예산·회귀 평가와 중단 조건"], "mission": "실패 테스트 3개와 trace 1건을 확보하고 위협 시나리오를 정리한다.", "lab_link": "L3 4~5차시: AgentOps·안전성 검증"},
+        {"id": "V09", "date": "2027-01-06", "title": "품질·성능·비용 최적화와 포트폴리오 발표", "chapters": ["Baseline 대비 품질·latency·token·운영비 측정", "Context Budget·cache·모델 선택·fallback 최적화", "재현 가능한 README·설계 일치·릴리스 판단", "문제→사용 흐름→평가 증거→한계로 만드는 3분 데모"], "mission": "Release Checklist와 3분 데모 스토리보드를 준비하고 핵심 흐름을 한 번 더 실행한다.", "lab_link": "L3 5~8차시: 평가·영상·시연·제출"}
+      ],
+      "labs": [
+        {"slot": 1, "title": "명세 재개와 구현 계획", "code": "checkpoint·기능 목록·기존 테스트 실행", "mission": "필수 기능 한 개와 완료 기준 확정", "output": "당일 구현 계획"},
+        {"slot": 2, "title": "핵심 기능 구현", "code": "AI 코딩 에이전트와 작은 변경·단위 테스트", "mission": "핵심 사용자 흐름의 남은 기능 구현", "output": "검증 가능한 기능"},
+        {"slot": 3, "title": "로컬 통합", "code": "CLI 또는 UI·로컬 API·도구·저장소 연결", "mission": "end-to-end 시나리오 완결", "output": "동작하는 MVP"},
+        {"slot": 4, "title": "AgentOps와 실패 복구", "code": "trace·step·시간·retry 제한과 실패 회귀 테스트", "mission": "실패 1건 분석·수정·재평가", "output": "실패 분석과 회귀 증거"},
+        {"slot": 5, "title": "품질·보안·성능 검증", "code": "Golden Set 실행, 입력·도구 권한 테스트, 병목 하나 측정", "mission": "baseline과 개선 결과 비교", "output": "Evaluation Report와 ADR 갱신"},
+        {"slot": 6, "title": "릴리스와 영상 제작", "code": "clean run·README 명령 검증", "mission": "3분 데모 촬영, 문서·구현 일치 확인", "output": "데모 영상과 Release Candidate"},
+        {"slot": 7, "title": "데모데이", "code": "핵심 시나리오 실행과 평가 결과 제시", "mission": "영상 3분·질의응답 2분", "output": "발표 평가와 피드백"},
+        {"slot": 8, "title": "결과 리뷰와 최종 인수인계", "code": "재현성 교차 확인과 알려진 한계 점검", "mission": "피드백·마지막 보완 작업·다음 Roadmap 기록", "output": "최종 후보본과 회고"}
+      ]
+    }
+  ],
+  "followup": [{"date":"2027-01-11","title":"기말 피드백 반영","content":"1월 9일 평가 결과를 반영하고 HLD·LLD·ADR을 실제 구현과 일치시킨다."},{"date":"2027-01-12","title":"재현성·평가 재점검","content":"새 환경 실행, Golden Set과 실패 테스트를 재실행하고 결과를 확인한다."},{"date":"2027-01-13","title":"최종 결과물 제출","content":"최종 저장소 commit, 평가 보고서, 3분 데모, 회고를 23:59 KST까지 제출한다(제안 마감)."}]
+}

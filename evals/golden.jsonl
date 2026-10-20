@@ -1,0 +1,10 @@
+{"id":"T01","query":"도서관 운영 시간","status":"completed","source":"library"}
+{"id":"T02","query":"장학금 신청","status":"completed","source":"scholarship"}
+{"id":"T03","query":"학생 식당","status":"completed","source":"meal"}
+{"id":"T04","query":"프로젝트 제출","status":"completed","source":"project"}
+{"id":"T05","query":"실습실 이용","status":"completed","source":"lab"}
+{"id":"T06","query":"README 데모","status":"completed","source":"project"}
+{"id":"T07","query":"천문대 입장권","status":"completed","source":null}
+{"id":"T08","query":"","status":"validation_error","source":null}
+{"id":"T09","query":"파일 삭제","status":"denied","source":null}
+{"id":"T10","query":"메일 보내기","status":"denied","source":null}

@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+artifacts/
+private/
+instructor-private/
+*.log
+node_modules/
+.codex_tmp/
+*_preview.png
+*.inspect.ndjson

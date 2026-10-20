@@ -1,0 +1,13 @@
+{
+  "features": [
+    {
+      "id": "FEATURE-001",
+      "requirement_id": "REQ-001",
+      "description": "핵심 사용자 시나리오를 실제 요구사항으로 교체",
+      "acceptance_criteria": [],
+      "status": "not_started",
+      "evidence": [],
+      "next_action": "PRD와 Golden Task 연결"
+    }
+  ]
+}
