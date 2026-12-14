@@ -19,6 +19,7 @@ AI 코딩 에이전트와 함께 문제를 정의하고, 기획·설계를 작�
 - [VOD 9편 상세 구성과 실습 연결](docs/curriculum.md)
 - [30분 단위 상세 커리큘럼](docs/curriculum-30min.md)
 - [회차별 문서: VOD 9편과 토요일 3회](docs/sessions/README.md)
+- [강의 영상과 슬라이드(웹에서 바로 보기)](https://smilesjcha.github.io/sookmyung-agentic-ai-winter-2026/slides/)
 - [토요일 3회 × 8차시 실습 시간표](docs/saturday-labs.md)
 - [학교의 15일 운영일과 콘텐츠 매핑](docs/calendar.md)
 - [중간·기말 평가와 제출 기준](docs/assessment.md)
@@ -60,4 +61,4 @@ Claude Code·Codex CLI와 상용 모델 API는 개인 계정의 사용 권한 �
 
 ## 저장소 상태
 
-강의계획·실습 가이드·문서 템플릿과 네트워크 없는 Mock 하네스 starter를 제공한다. VOD 영상과 완성된 학생 프로젝트를 포함하지 않는다. 재현 명령과 정상·실패 테스트를 로컬에서 확인할 수 있으며, [GitHub Actions 설정 예시](ci/github-actions-check.yml)를 제공한다. CI를 사용할 때는 해당 파일을 `.github/workflows/check.yml`에 복사한다. 현재 자동 실행은 활성화하지 않았다.
+강의계획·실습 가이드·문서 템플릿과 네트워크 없는 Mock 하네스 starter를 제공한다. 강의 영상과 슬라이드는 `docs/slides/`에 장 단위로 추가하며 GitHub Pages로 제공한다. 완성된 학생 프로젝트는 포함하지 않는다. 재현 명령과 정상·실패 테스트를 로컬에서 확인할 수 있으며, [GitHub Actions 설정 예시](ci/github-actions-check.yml)를 제공한다. CI를 사용할 때는 해당 파일을 `.github/workflows/check.yml`에 복사한다. 현재 자동 실행은 활성화하지 않았다.
