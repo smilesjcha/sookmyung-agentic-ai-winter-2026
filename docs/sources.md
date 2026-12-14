@@ -34,3 +34,20 @@
 | Shankar 외, Who Validates the Validators?, UIST 2024 | 평가 기준은 결과를 보며 바뀐다 | https://arxiv.org/abs/2404.12272 |
 
 모델명·CLI 세부 옵션·프로토콜 버전은 수업 전 공식 문서와 설치 버전을 다시 확인한다. 예제의 데이터·응답은 합성이며 특정 기업의 실제 프로젝트를 재현하지 않는다.
+
+## V01 장 2에서 인용한 문헌
+
+확인일: 2026-12-15. 수치는 각 문헌의 초록 또는 본문 기준이다.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Russell·Norvig, Artificial Intelligence: A Modern Approach, 4판, 2장 Intelligent Agents | Agent의 정의: 환경을 지각하고 환경에 행동하는 것 | https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap02.pdf |
+| Anthropic, Building effective agents, 2024-12-19 | Workflow와 Agent의 구분, Workflow의 다섯 가지 틀, 가장 단순한 해법에서 시작한다는 원칙 | https://www.anthropic.com/engineering/building-effective-agents |
+| Yao 외, ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023 | 추론과 행동을 번갈아 생성하는 방식 | https://arxiv.org/abs/2210.03629 |
+| Feng·McDonald·Zhang, Levels of Autonomy for AI Agents, 2025 | 사용자의 역할로 나눈 다섯 단계: 운영자, 협력자, 자문역, 승인자, 관찰자 | https://arxiv.org/abs/2506.12469 |
+| Parasuraman·Sheridan·Wickens, A model for types and levels of human interaction with automation, IEEE Trans. SMC-A 30(3), 2000 | 자동화의 네 종류(정보 수집, 정보 분석, 결정, 실행)와 수준 | https://doi.org/10.1109/3468.844354 |
+| Yao·Shinn·Razavi·Narasimhan, τ-bench, 2024 | 당시 최고 수준 Agent의 과제 성공률 50% 미만, 소매 영역 pass^8 25% 미만 | https://arxiv.org/abs/2406.12045 |
+| Kwa 외(METR), Measuring AI Ability to Complete Long Software Tasks, 2025 | 50% 과제 완료 시간 지평, 약 7개월마다 두 배, 발표 당시 약 50분 | https://arxiv.org/abs/2503.14499 |
+| Kapoor 외, AI Agents That Matter, 2024 | 비용을 통제한 평가, 단순한 기준선이 HumanEval에서 복잡한 구조를 더 낮은 비용으로 앞섬 | https://arxiv.org/abs/2407.01502 |
+
+장표의 성공률 곱셈(95%를 5·10·20번 곱한 값)과 과제 길이 곡선은 설명용 계산과 개념도이며, 문헌의 측정값이 아니다.
