@@ -17,6 +17,8 @@ AI 코딩 에이전트와 함께 문제를 정의하고, 기획·설계를 작�
 
 - [제출용 강의계획서](docs/syllabus.md)
 - [VOD 9편 상세 구성과 실습 연결](docs/curriculum.md)
+- [30분 단위 상세 커리큘럼](docs/curriculum-30min.md)
+- [회차별 문서: VOD 9편과 토요일 3회](docs/sessions/README.md)
 - [토요일 3회 × 8차시 실습 시간표](docs/saturday-labs.md)
 - [학교의 15일 운영일과 콘텐츠 매핑](docs/calendar.md)
 - [중간·기말 평가와 제출 기준](docs/assessment.md)
