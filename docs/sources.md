@@ -51,3 +51,34 @@
 | Kapoor 외, AI Agents That Matter, 2024 | 비용을 통제한 평가, 단순한 기준선이 HumanEval에서 복잡한 구조를 더 낮은 비용으로 앞섬 | https://arxiv.org/abs/2407.01502 |
 
 장표의 성공률 곱셈(95%를 5·10·20번 곱한 값)과 과제 길이 곡선은 설명용 계산과 개념도이며, 문헌의 측정값이 아니다.
+
+## V01 장 3에서 인용한 문헌
+
+확인일: 2026-12-15.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Boehm·Basili, Software Defect Reduction Top 10 List, IEEE Computer 34(1), 2001 | 출시 뒤의 수정은 요구사항·설계 단계보다 100배 비싼 경우가 많고, 작고 덜 중요한 시스템에서는 5배 정도 | https://doi.org/10.1109/2.962984 |
+| Ubl, Design Docs at Google, Industrial Empathy, 2020 | 설계 문서의 목적, 문서가 필요 없는 경우 | https://www.industrialempathy.com/posts/design-docs-at-google/ |
+| Bezos, 2017 Letter to Shareholders, Amazon, 2018-04 | 글로 쓰는 회의 문서와 걸리는 시간 | https://www.aboutamazon.com/news/company-news/2017-letter-to-shareholders |
+| Working Backwards, The PR/FAQ process | 완성된 날의 보도자료부터 쓰는 방법 | https://workingbackwards.com/resources/working-backwards-pr-faq/ |
+| Wake, INVEST in Good Stories, and SMART Tasks, 2003 | 좋은 요구사항의 조건 | https://xp123.com/invest-in-good-stories-and-smart-tasks/ |
+| Brown, The C4 model for visualising software architecture | 설계 그림의 네 단계 | https://c4model.com/ |
+| Nygard, Documenting Architecture Decisions, Cognitect, 2011 | ADR의 형식, 뒤집힌 결정도 남기기 | https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions |
+| Grace·Hadfield·Olivares·De Jonghe, Demystifying evals for AI agents, Anthropic, 2026-01-09 | 평가 과제의 구성, 해야 할 때와 하지 말아야 할 때를 함께 시험 | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents |
+
+## V01 장 4에서 인용한 문헌
+
+확인일: 2026-12-15. 수치는 각 문헌의 본문 기준이다.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Buehler·Griffin·Ross, Exploring the "Planning Fallacy", Journal of Personality and Social Psychology 67(3), 1994 | 졸업 논문 완료 예상 33.9일, 실제 55.5일, 예상 기간 안에 끝낸 비율 29.7%. 지난 경험을 예측과 연결하면 낙관 편향이 사라짐 | https://doi.org/10.1037/0022-3514.67.3.366 |
+| Sambasivan 외, "Everyone wants to do the model work, not the data work": Data Cascades in High-Stakes AI, CHI 2021 | 실무자 53명 면담, 92%가 데이터 연쇄를 한 번 이상 경험 | https://doi.org/10.1145/3411764.3445518 |
+| Google PAIR, People + AI Guidebook, User Needs + Defining Success | AI가 어울리는 일과 없는 편이 나은 일 | https://pair.withgoogle.com/guidebook/ |
+| Zinkevich, Rules of Machine Learning, Google | 규칙 1: 머신러닝 없이 출시하는 것을 두려워하지 말 것 | https://developers.google.com/machine-learning/guides/rules-of-ml |
+| NIST AI 600-1, Generative Artificial Intelligence Profile, 2024 | 생성형 AI의 위험 12개 가운데 4개를 골라 풀어 씀 | https://doi.org/10.6028/NIST.AI.600-1 |
+| OWASP, Top 10 for LLM Applications 2025, LLM06: Excessive Agency | 지나친 기능·권한·자율성과 완화 방법 | https://genai.owasp.org/llmrisk/llm062025-excessive-agency/ |
+| McBride, RICE: Simple prioritization for product managers, Intercom, 2018 | 우선순위 점수와 사용할 때의 주의 | https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/ |
+
+장 4의 3주 시간 예산, 후보 점수표, PM 사례의 수치는 설명용 가정이며 문헌의 측정값이 아니다.

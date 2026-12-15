@@ -20,6 +20,7 @@ AI 코딩 에이전트와 함께 문제를 정의하고, 기획·설계를 작�
 - [30분 단위 상세 커리큘럼](docs/curriculum-30min.md)
 - [회차별 문서: VOD 9편과 토요일 3회](docs/sessions/README.md)
 - [강의 영상과 슬라이드(웹에서 바로 보기)](https://smilesjcha.github.io/sookmyung-agentic-ai-winter-2026/slides/)
+- [인용 문헌과 참고 자료](docs/sources.md)
 - [토요일 3회 × 8차시 실습 시간표](docs/saturday-labs.md)
 - [학교의 15일 운영일과 콘텐츠 매핑](docs/calendar.md)
 - [중간·기말 평가와 제출 기준](docs/assessment.md)
