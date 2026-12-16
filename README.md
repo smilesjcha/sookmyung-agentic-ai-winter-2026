@@ -56,6 +56,10 @@ python -m starter.run --query "도서관 운영 시간"
 python -m starter.evaluate
 python -m examples.fixed_flow --query "도서관 운영 시간"   # V01 장 2: 고정 흐름
 python -m examples.limits --max-steps 1                    # V01 장 2: 단계 한도
+python -m examples.context_parts --compare                  # V02 장 1: 문맥 요소 비교
+python -m examples.contract examples/outputs/pass.json      # V02 장 2: 출력 계약 검사
+python -m examples.compare_prompts v1 v2                    # V02 장 3: 프롬프트 두 버전 비교
+python scripts/check_setup.py                               # V02 장 4: 설치 점검
 ```
 
 Windows에서는 가상환경 활성화에 `.venv\Scripts\Activate.ps1`을 사용한다. 기본 예제는 Python 표준 라이브러리와 합성 문서·Mock Provider만 사용한다. 실제 LLM 추론·MCP 연결·API Provider 구현은 실습에서 확장한다. Mock 결과는 생성 모델의 품질 증거로 사용하지 않는다.

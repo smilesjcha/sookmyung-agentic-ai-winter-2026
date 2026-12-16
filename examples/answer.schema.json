@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "학과 문의 답변 초안",
+  "type": "object",
+  "properties": {
+    "status": {"type": "string", "enum": ["answered", "not_found"]},
+    "answer": {"type": "string", "minLength": 1, "maxLength": 300},
+    "citations": {"type": "array", "items": {"type": "string"}},
+    "needs_review": {"type": "boolean"}
+  },
+  "required": ["status", "answer", "citations", "needs_review"],
+  "additionalProperties": false
+}
