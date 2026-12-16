@@ -82,3 +82,58 @@
 | McBride, RICE: Simple prioritization for product managers, Intercom, 2018 | 우선순위 점수와 사용할 때의 주의 | https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/ |
 
 장 4의 3주 시간 예산, 후보 점수표, PM 사례의 수치는 설명용 가정이며 문헌의 측정값이 아니다.
+
+## V02 장 1에서 인용한 문헌
+
+확인일: 2026-12-16. 수치는 각 문헌의 초록 또는 본문 기준이다.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Anthropic, Effective context engineering for AI agents, 2025-09-29 | 문맥을 한정된 자원으로 보고 꼭 필요한 정보를 고르는 관점 | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents |
+| Min 외, Rethinking the Role of Demonstrations, EMNLP 2022 | 모델 12개에서 예시의 정답을 무작위로 바꿔도 성능이 조금만 떨어짐 | https://arxiv.org/abs/2202.12837 |
+| Lu 외, Fantastically Ordered Prompts and Where to Find Them, ACL 2022 | 예시의 순서에 따라 성능이 달라짐 | https://arxiv.org/abs/2104.08786 |
+| Liu 외, Lost in the Middle, TACL 2024 | 긴 문맥의 가운데에 둔 정보를 놓치기 쉬움 | https://arxiv.org/abs/2307.03172 |
+| Hong·Troynikov·Huber, Context Rot, Chroma, 2025-07-14 | 모델 18개에서 입력이 길어질수록 성능이 고르지 않게 떨어짐 | https://research.trychroma.com/context-rot |
+| Shi 외, Large Language Models Can Be Easily Distracted by Irrelevant Context, ICML 2023 | 관계없는 정보가 들어가면 정답률이 떨어짐 | https://arxiv.org/abs/2302.00093 |
+
+## V02 장 2에서 인용한 문헌
+
+확인일: 2026-12-16.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| JSON Schema, Understanding JSON Schema: object | 필수 속성과 추가 속성의 기본 동작 | https://json-schema.org/understanding-json-schema/reference/object |
+| OpenAI, Introducing Structured Outputs in the API, 2024-08-06 | 자체 평가에서 40% 미만, 93%, 100%. 거절과 길이 한도의 예외 | https://openai.com/index/introducing-structured-outputs-in-the-api/ |
+| Anthropic, Structured outputs, Claude Platform Docs | 거절·끊김의 예외, 글자 수와 숫자 범위 제약 미지원 | https://platform.claude.com/docs/en/build-with-claude/structured-outputs |
+| Willard·Louf, Efficient Guided Generation for Large Language Models, 2023 | 형식에 맞는 토큰만 고르게 하는 원리 | https://arxiv.org/abs/2307.09702 |
+| Tam 외, Let Me Speak Freely?, 2024 | 형식 제한이 추론 과제의 성능을 낮추고 분류 과제에는 도움이 되기도 함 | https://arxiv.org/abs/2408.02442 |
+| King, Parse, don't validate, 2019-11-05 | 검사를 경계에 모으기 | https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/ |
+
+## V02 장 3에서 인용한 문헌
+
+확인일: 2026-12-16.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Liang 외, Prompts Are Programs Too!, 2024 | 개발자 20명 면담. 8명이 수정 뒤 성능이 나빠진 경험을 언급, 이전 버전을 찾기 어려움 | https://arxiv.org/abs/2409.12447 |
+| Sclar 외, Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design, ICLR 2024 | 모양만 다른 프롬프트 사이의 정확도 차이 최대 76점(LLaMA-2-13B) | https://arxiv.org/abs/2310.11324 |
+| Chen·Zaharia·Zou, How Is ChatGPT's Behavior Changing over Time?, 2023 | GPT-4의 소수 판별 84%(2023년 3월), 51%(6월) | https://arxiv.org/abs/2307.09009 |
+
+시연의 통과·실패 수는 규칙으로 답하는 모형(`RuleProvider`)의 출력이며 실제 모델의 성능이 아니다.
+
+## V02 장 4에서 인용한 문헌
+
+확인일: 2026-12-16.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| SmartBear·Cisco, Best Kept Secrets of Peer Code Review, 2006 | 검토 2,500건. 한 번에 200줄 미만, 최대 400줄, 60분 안쪽 | https://static0.smartbear.co/support/media/resources/cc/book/code-review-cisco-case-study.pdf |
+| Google Engineering Practices, Small CLs | 100줄은 대체로 적당, 1,000줄은 대개 너무 큼 | https://google.github.io/eng-practices/review/developer/small-cls.html |
+| Sadowski 외, Modern Code Review: A Case Study at Google, ICSE-SEIP 2018 | 바뀐 줄의 중앙값 24줄 | https://doi.org/10.1145/3183519.3183525 |
+| Perry 외, Do Users Write More Insecure Code with AI Assistants?, CCS 2023 | AI 도우미를 쓴 참가자의 코드가 덜 안전했지만 더 안전하다고 믿는 경향 | https://arxiv.org/abs/2211.03622 |
+| Gloaguen 외, Evaluating AGENTS.md, 2026 | 지침 파일이 성공률을 대체로 높이지 못하고 비용은 20% 넘게 늘림 | https://arxiv.org/abs/2602.11988 |
+| agents.md | AGENTS.md 형식 | https://agents.md/ |
+| Claude Code Docs, Memory / Best practices | 파일 하나에 200줄 미만 권장, 확인 방법을 함께 주기 | https://code.claude.com/docs/en/memory , https://code.claude.com/docs/en/best-practices |
+| Codex, Custom instructions with AGENTS.md | 작업 전에 AGENTS.md를 읽음 | https://developers.openai.com/codex/guides/agents-md |
+
+PM 사례의 사건, 줄 수, 시간은 설명용으로 만든 가상의 이야기다.
