@@ -2,6 +2,7 @@
 
 python -m examples.contract examples/outputs/pass.json
 python -m examples.contract examples/outputs/fail.json
+python -m examples.contract examples/outputs/fail.json examples/outputs/pass.json   # 첫 시도와 다시 요청한 결과
 
 check_schema는 이 예제의 Schema에 쓰인 키워드만 검사하는 교육용 구현입니다.
 실제 프로젝트에서는 jsonschema, Pydantic 같은 검증 라이브러리를 사용합니다.
@@ -75,14 +76,30 @@ def accept(generate, max_retries=1):
     return {"result": "handoff", "attempts": attempt, "errors": errors}
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Check one output against the answer contract")
-    parser.add_argument("file", type=Path)
-    passed, stage, errors = check(parser.parse_args().file.read_text(encoding="utf-8"))
-    print("통과" if passed else f"거절 · {stage} 단계")
+def show(text, title=""):
+    passed, stage, errors = check(text)
+    print(title + ("통과" if passed else f"거절 · {stage} 단계"))
     for error in errors:
         print(f"  - {error}")
-    raise SystemExit(0 if passed else 1)
+    return passed
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Check outputs against the answer contract")
+    parser.add_argument("files", type=Path, nargs="+", help="하나면 검사만, 여러 개면 순서대로 시도한 출력으로 봅니다")
+    texts = [path.read_text(encoding="utf-8") for path in parser.parse_args().files]
+    if len(texts) == 1:
+        raise SystemExit(0 if show(texts[0]) else 1)
+    outputs = iter(enumerate(texts, 1))
+
+    def generate(errors):
+        number, text = next(outputs)
+        show(text, f"{number}번째 시도: ")
+        return text
+
+    result = accept(generate, max_retries=len(texts) - 1)
+    print("결과: 초안으로 채택" if result["result"] == "accepted" else "결과: 사람에게 넘김")
+    raise SystemExit(0 if result["result"] == "accepted" else 1)
 
 
 if __name__ == "__main__":
