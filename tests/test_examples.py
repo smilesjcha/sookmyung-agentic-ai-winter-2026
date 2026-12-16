@@ -38,6 +38,11 @@ class ExamplesTest(unittest.TestCase):
         self.assertEqual(len(check(sample("fail"))[2]), 4)
         self.assertEqual(check(sample("wrong_source"))[1], "rules")
 
+    def test_answered_without_citation_is_rejected(self):
+        text = sample("pass").replace('["scholarship"]', "[]")
+        self.assertEqual(check(text)[1], "rules")
+        self.assertTrue(check(text.replace("answered", "not_found"))[0])
+
     def test_contract_retries_once_then_hands_off(self):
         outputs = iter([sample("fail"), sample("pass")])
         self.assertEqual(accept(lambda errors: next(outputs))["attempts"], 2)

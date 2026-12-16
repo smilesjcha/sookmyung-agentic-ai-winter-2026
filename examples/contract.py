@@ -46,6 +46,8 @@ def check_schema(value, schema, path="$"):
 def check_rules(value):
     """Schema로 적기 어려운 업무 규칙입니다."""
     errors = [f"$.citations: 없는 문서 '{item}'" for item in value["citations"] if item not in KNOWN]
+    if value["status"] == "answered" and not value["citations"]:
+        errors.append("$.citations: 답변에 출처가 없음")
     return errors
 
 
