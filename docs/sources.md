@@ -137,3 +137,56 @@
 | Codex, Custom instructions with AGENTS.md | 작업 전에 AGENTS.md를 읽음 | https://developers.openai.com/codex/guides/agents-md |
 
 PM 사례의 사건, 줄 수, 시간은 설명용으로 만든 가상의 이야기다.
+
+## V03 장 1에서 인용한 문헌
+
+확인일: 2026-12-17. 수치는 각 문헌의 본문 기준이다.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Lewis 외, Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS 2020 | 검색과 생성을 묶은 RAG의 처음 제안 | https://arxiv.org/abs/2005.11401 |
+| Karpukhin 외, Dense Passage Retrieval for Open-Domain Question Answering, EMNLP 2020 | 질문과 문서를 벡터로 바꾸어 찾는 방법과 BM25의 비교 | https://arxiv.org/abs/2004.04906 |
+| Thakur 외, BEIR, NeurIPS 2021 Datasets and Benchmarks | 처음 보는 분야에서 BM25 대비 평균 차이(−47.7%, −2.8%, +11%) | https://arxiv.org/abs/2104.08663 |
+| Cormack·Clarke·Büttcher, Reciprocal Rank Fusion, SIGIR 2009 | 순위의 역수를 더해 여러 검색 결과를 합치는 방법 | https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf |
+| Anthropic, Introducing Contextual Retrieval, 2024-09 | 작은 자료는 통째로 넣기, 조각에 맥락을 붙이고 방법을 합칠 때의 실패율 감소 | https://www.anthropic.com/news/contextual-retrieval |
+| Liu·Zhang·Liang, Evaluating Verifiability in Generative Search Engines, Findings of EMNLP 2023 | 생성형 검색의 문장과 출처가 맞는 비율 | https://arxiv.org/abs/2304.09848 |
+| Wallat 외, Correctness is not Faithfulness in RAG Attributions, 2024 | 맞는 출처와 실제로 근거가 된 출처의 구분 | https://arxiv.org/abs/2412.18004 |
+
+## V03 장 2에서 인용한 문헌
+
+확인일: 2026-12-17. 법 조문은 2026년 9월 11일 시행본 기준이며 법률 자문이 아니다.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Sumers·Yao·Narasimhan·Griffiths, Cognitive Architectures for Language Agents, TMLR 2024 | 에이전트 기억의 구분 | https://arxiv.org/abs/2309.02427 |
+| Packer 외, MemGPT: Towards LLMs as Operating Systems, 2023 | 한정된 문맥과 바깥 저장소를 나누어 쓰는 구조 | https://arxiv.org/abs/2310.08560 |
+| LangChain Docs, Memory overview | 단기 기억과 장기 기억의 구분 | https://docs.langchain.com/oss/python/concepts/memory |
+| Wu 외, LongMemEval, ICLR 2025 | 긴 대화 기록을 통째로 읽힐 때의 정확도 하락 | https://arxiv.org/abs/2410.10813 |
+| Dong 외, Memory Injection Attacks on LLM Agents via Query-Only Interaction, 2025 | 질문만으로 기억에 잘못된 내용을 심는 공격 | https://arxiv.org/abs/2503.03704 |
+| 개인정보 보호법 제3조, 제21조, 제36조 | 최소한의 수집, 파기, 정정·삭제 요구 | https://www.law.go.kr/법령/개인정보보호법 |
+
+## V03 장 3에서 인용한 문헌
+
+확인일: 2026-12-17.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Yao 외, ReAct: Synergizing Reasoning and Acting in Language Models, ICLR 2023 | 생각과 행동을 번갈아 하는 구조 | https://arxiv.org/abs/2210.03629 |
+| Anthropic, Writing effective tools for agents, 2025 | 적고 신중하게 고른 도구, 이름과 설명, 결과의 길이 | https://www.anthropic.com/engineering/writing-tools-for-agents |
+| AWS Builders' Library, Timeouts, retries, and backoff with jitter | 시간 한도, 재시도의 원칙, 다섯 층이 세 번씩 재시도할 때 243배, 멱등성 | https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ |
+| Simon Willison, The lethal trifecta for AI agents, 2025-06-16 | 비공개 자료, 믿을 수 없는 내용, 바깥 전송이 겹칠 때의 위험 | https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/ |
+
+## V03 장 4에서 인용한 문헌
+
+확인일: 2026-12-18. MCP 규격은 2026-07-28판 기준이다.
+
+| 문헌 | 인용한 내용 | 링크 |
+|---|---|---|
+| Model Context Protocol, Architecture overview / Understanding MCP servers / Versioning | 호스트·클라이언트·서버, 도구·자료·지시문, 날짜로 된 버전 | https://modelcontextprotocol.io/docs/learn/architecture |
+| Model Context Protocol 규격 2026-07-28, Tools / Transports | 메시지의 모양, stdio와 Streamable HTTP, 도구 표시를 믿지 않기 | https://modelcontextprotocol.io/specification/2026-07-28 |
+| Model Context Protocol, Security Best Practices | 남이 만든 서버를 연결할 때의 위험 | https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices |
+| Anthropic, Introducing the Model Context Protocol, 2024-11-25 | 처음 공개한 날짜와 목적 | https://www.anthropic.com/news/model-context-protocol |
+| Anthropic, Introducing advanced tool use on the Claude Developer Platform, 2025-11-24 | 서버 5개·도구 58개의 설명이 약 5만 5천 토큰, 필요할 때 찾게 하면 85% 감소(자체 측정) | https://www.anthropic.com/engineering/advanced-tool-use |
+| Gan·Sun, RAG-MCP, 2025 | 웹 검색 과제에서 정확도 13.62%, 43.13%. 방법마다 20회 시도한 작은 실험 | https://arxiv.org/abs/2505.03275 |
+
+V03의 PM 사례에 나오는 학과, 수치, 사건은 설명용으로 만든 가상의 이야기다. 시연의 값은 모의 응답과 합성 문서로 잰 것이며 모델 품질의 증거가 아니다.

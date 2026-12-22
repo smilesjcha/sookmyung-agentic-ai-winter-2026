@@ -22,6 +22,8 @@ AI 코딩 에이전트와 함께 문제를 정의하고, 기획·설계를 작�
 - [강의 영상과 슬라이드(웹에서 바로 보기)](https://smilesjcha.github.io/sookmyung-agentic-ai-winter-2026/slides/)
 - [인용 문헌과 참고 자료](docs/sources.md)
 - [토요일 3회 × 8차시 실습 시간표](docs/saturday-labs.md)
+- [1주차 토요일 실습 자료 (12월 26일)](labs/l1-1226/README.md): 강사 진행안, 강사 화면, 학생 워크북, 시작 코드
+- [강의 영상 제작 소스](production/README.md)
 - [학교의 15일 운영일과 콘텐츠 매핑](docs/calendar.md)
 - [중간·기말 평가와 제출 기준](docs/assessment.md)
 - [하네스 엔지니어링 가이드](docs/harness-engineering.md)
@@ -59,6 +61,11 @@ python -m examples.limits --max-steps 1                    # V01 장 2: 단계 �
 python -m examples.context_parts --compare                  # V02 장 1: 문맥 요소 비교
 python -m examples.contract examples/outputs/pass.json      # V02 장 2: 출력 계약 검사
 python -m examples.compare_prompts v1 v2                    # V02 장 3: 프롬프트 두 버전 비교
+python -m examples.retrieval "장학금 서류" "빈방 있나요"      # V03 장 1: 검색 방식 비교
+python -m examples.citations examples/outputs/cited_wrong.json  # V03 장 1: 문장별 출처 확인
+python -m examples.memory show                              # V03 장 2: 세션 상태와 저장된 기억
+python -m examples.tool_limits list ok down loop            # V03 장 3: 도구 계약과 제한
+python -m examples.direct_vs_mcp                            # V03 장 4: 직접 호출과 MCP 비교
 python scripts/check_setup.py                               # V02 장 4: 설치 점검
 ```
 

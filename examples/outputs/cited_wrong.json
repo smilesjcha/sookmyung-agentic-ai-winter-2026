@@ -1,0 +1,19 @@
+{
+  "sentences": [
+    {
+      "text": "장학금은 예시 학생 포털에서 신청합니다.",
+      "source": "scholarship",
+      "quote": "예시 학생 포털에서 진행합니다."
+    },
+    {
+      "text": "서류는 성적표와 신청서입니다.",
+      "source": "project",
+      "quote": "서류는 성적표와 신청서입니다."
+    },
+    {
+      "text": "마감은 이번 주 금요일입니다.",
+      "source": null,
+      "quote": ""
+    }
+  ]
+}
