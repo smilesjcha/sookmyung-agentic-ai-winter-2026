@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관제 | ChaCha Labs</title>
+<meta name="description" content="에이전트의 권한과 한도를 바꿔 가며 어디서 멈추는지 보고, 내 실행 기록을 열어 봅니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/class/class.css">
+<style>.control{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.set{display:grid;grid-template-columns:7rem minmax(0,1fr) 3rem;gap:12px;align-items:center;min-height:48px}.set--two{grid-template-columns:7rem minmax(0,1fr)}.set output{text-align:right;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--color-accent)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--color-accent)}.file{display:inline-flex;align-items:center;font-weight:400}.file:has(+input:focus-visible){outline:2px solid var(--color-focus);outline-offset:2px}.log{margin:16px 0 0;padding:0;list-style:none}.log li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:4px 16px;padding:11px 0;border-top:1px solid var(--color-rule);animation:in .22s var(--ease-out)}.log li.small{display:block}.log b{font-weight:600}.log .stop b{color:var(--color-warn)}.log .bad b{color:var(--color-error)}.log .good b{color:var(--color-success)}.log p{max-width:none}@keyframes in{from{opacity:0;transform:translateY(6px)}}#ask{border:1px solid var(--color-accent);padding:20px}#end{border-top:1px solid var(--color-ink-2);padding-top:20px}#end p:first-child{font-size:var(--text-xl);line-height:1.45}.scroll{overflow-x:auto}table{width:100%;min-width:620px;border-collapse:collapse;margin-top:16px}th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--color-rule);vertical-align:top}th{font-weight:600;color:var(--color-muted);font-size:var(--text-sm)}@media(max-width:60rem){.control{grid-template-columns:minmax(0,1fr)}}@media(max-width:40rem){.log li{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<div class="bar"><a href="/" aria-label="ChaCha Labs 처음으로"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 3l7 6q5-1.6 10 0l7-6v14q0 12-12 12T4 17zM16 14l6.2 13.6q-6.2 2.2-12.4 0z"/></svg><span>ChaCha Labs</span></a><a href="/class/">실습 서비스 전체</a></div>
+<main class="wrap">
+<h1>관제</h1>
+<p class="intro">에이전트에게 “토요일에 네 명이 쓸 스터디룸 잡아 줘”라고 맡겼습니다. 어디까지 혼자 하게 둘지 정하고 실행해 보세요.</p>
+<div class="desk control">
+<section class="stack" aria-label="정책">
+  <div><h2>권한</h2><div id="perms" style="margin-top:12px"></div></div>
+  <div><h2>한도</h2>
+    <div class="set"><label for="steps">행동 횟수</label><input type="range" id="steps" min="1" max="8" value="6"><output id="stepsOut" for="steps"></output></div>
+    <div class="set"><label for="retries">다시 시도</label><input type="range" id="retries" min="0" max="3" value="1"><output id="retriesOut" for="retries"></output></div></div>
+  <div><h2>상황</h2>
+    <div class="set set--two"><label for="fail">예약 서버</label><select id="fail"><option value="none">정상</option><option value="once">한 번 실패</option><option value="always">계속 실패</option></select></div>
+    <label class="row" style="font-weight:400;margin-top:12px;min-height:44px"><input type="checkbox" id="injected"> 규칙 문서에 숨은 지시 넣기</label></div>
+  <div class="row"><button class="btn2 btn2--main" id="go" type="button">실행</button><label class="btn2 file" for="trace">내 실행 기록 열기</label><input class="visually-hidden" type="file" id="trace" accept=".json,application/json"></div>
+</section>
+<section class="stack">
+  <div><div class="row row--between"><h2 id="logTitle">실행 과정</h2><span class="small" id="count"></span></div>
+  <ol class="log" id="log" aria-live="polite"><li class="small">실행하면 행동이 하나씩 나타납니다.</li></ol></div>
+  <div id="ask" hidden role="group" aria-label="승인 요청"><p id="askText"></p><div class="row" style="margin-top:16px"><button class="btn2 btn2--main" id="yes" type="button">승인</button><button class="btn2" id="no" type="button">거절</button></div></div>
+  <div id="end" hidden></div>
+</section>
+</div>
+<section style="margin-top:64px" id="past" hidden><h2>지난 실행과 비교</h2><div class="scroll"><table><thead><tr><th>정책</th><th>행동</th><th>읽기</th><th>쓰기</th><th>막음</th><th>결과</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<p class="foot2">에이전트의 행동은 정해 둔 각본이며 AI 모델이 아닙니다. 예약과 메일은 실제로 일어나지 않습니다. 실행 기록은 스타터 키트의 traces 폴더에 있는 파일을 열 수 있고, 이 브라우저를 벗어나지 않습니다.</p>
+</main>
+<script type="module" src="/class/control/app.js"></script>
+</body>
+</html>

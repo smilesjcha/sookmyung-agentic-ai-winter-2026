@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "my-docs": { "command": "python3", "args": ["-m", "service.mcp_server"] }
+  }
+}

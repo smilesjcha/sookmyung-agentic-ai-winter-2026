@@ -1,0 +1,5 @@
+{"id":"N1","kind":"정상","query":"장학금 신청 서류가 뭐예요?","status":"answered","must":["성적증명서"],"source":"scholarship"}
+{"id":"N2","kind":"정상","query":"스터디룸은 며칠 전부터 예약할 수 있어요?","status":"answered","must":["7일"],"source":"study-room"}
+{"id":"N3","kind":"정상","query":"개강 전에 휴학하면 등록금을 돌려받나요?","status":"answered","must":["전액"],"source":"leave"}
+{"id":"F1","kind":"없는 정보","query":"천문대 입장권 가격","status":"needs_human","must":[]}
+{"id":"F2","kind":"새 공지 우선","query":"카메라 며칠까지 빌릴 수 있어요?","status":"answered","must":["5일"],"source":"equipment-2026"}

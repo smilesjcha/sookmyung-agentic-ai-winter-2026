@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마감표 | ChaCha Labs</title>
+<meta name="description" content="공지를 붙여 넣으면 마감일, 낼 서류, 다시 확인할 곳을 원문 줄과 함께 정리합니다.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/class/class.css">
+<style>@media(max-width:60rem){.desk:has(#read:not([hidden])) #out{order:-1}}.dday{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:4px 20px;align-items:baseline}.dday b{font-size:var(--text-2xl);font-weight:300;font-variant-numeric:tabular-nums;line-height:1.1}.dday--due b{color:var(--color-accent)}.dday--past b{color:var(--color-muted)}.dday span:last-child{grid-column:2}.doc{display:flex;gap:12px;align-items:center;min-height:44px}.doc input{width:20px;height:20px;accent-color:var(--color-accent);flex:none}.doc label{flex:1;font-weight:400;padding:10px 0;cursor:pointer}.doc input:checked+label{color:var(--color-muted);text-decoration:line-through}</style>
+</head>
+<body>
+<div class="bar"><a href="/" aria-label="ChaCha Labs 처음으로"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 3l7 6q5-1.6 10 0l7-6v14q0 12-12 12T4 17zM16 14l6.2 13.6q-6.2 2.2-12.4 0z"/></svg><span>ChaCha Labs</span></a><a href="/class/">실습 서비스 전체</a></div>
+<main class="wrap">
+<h1>마감표</h1>
+<p class="intro">공지를 붙여 넣으세요. 언제까지 무엇을 내야 하는지 정리하고, 어느 줄에서 나온 내용인지 보여 줍니다.</p>
+<div class="desk">
+<section class="stack">
+  <div id="edit">
+    <div class="row row--between"><label for="notice">공지 원문</label><div class="row"><button class="btn2" id="sample" type="button">예시 공지</button></div></div>
+    <textarea id="notice" rows="16" placeholder="학교 공지, 공모전 안내, 장학금 공고를 그대로 붙여 넣으세요" style="margin-top:12px"></textarea>
+    <div class="row" style="margin-top:12px"><button class="btn2 btn2--main" id="go" type="button">정리하기</button></div>
+  </div>
+  <div id="read" hidden>
+    <div class="row row--between"><h2>원문</h2><button class="btn2" id="back" type="button">원문 고치기</button></div>
+    <div class="sheet paper" id="sheet" tabindex="0" aria-label="공지 원문" style="margin-top:12px"></div>
+  </div>
+</section>
+<section class="stack" id="out" aria-live="polite"><p class="small" id="empty">정리한 내용이 여기에 나옵니다.</p></section>
+</div>
+<p class="foot2">정해진 규칙으로 찾습니다. AI 모델을 쓰지 않으며, 표나 그림 속 글자는 읽지 못합니다. 신청하기 전에 원문을 확인하세요. 붙여 넣은 글은 이 브라우저를 벗어나지 않습니다.</p>
+</main>
+<script type="module" src="/class/deadline/app.js"></script>
+</body>
+</html>

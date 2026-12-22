@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 서비스</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="name">내 서비스</h1>
+    <p id="promise"></p>
+  </header>
+  <form id="form">
+    <label for="question">무엇이 궁금한가요?</label>
+    <div class="ask"><input id="question" autocomplete="off" maxlength="1000" required><button>물어보기</button></div>
+    <div id="samples" aria-label="예시 질문"></div>
+  </form>
+  <section id="result" aria-live="polite" hidden>
+    <p id="status"></p>
+    <p id="answer"></p>
+    <div id="approval" hidden><button id="approve" type="button">승인하고 실행</button> <button id="reject" type="button" class="quiet">취소</button></div>
+    <ul id="citations"></ul>
+    <details><summary>어떻게 나온 답인지 보기</summary><ol id="trace"></ol></details>
+  </section>
+  <footer id="footer"></footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
