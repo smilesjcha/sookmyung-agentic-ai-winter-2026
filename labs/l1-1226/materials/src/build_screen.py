@@ -35,6 +35,8 @@ add('영상에서 가져온 것이 오늘의 재료', table(('영상', '가져�
     sub='V01, V02, V03의 사전 미션', rail='못 해 왔다면|괜찮음. 예비 주제와 예시 문서로 시작', key='kickoff', minutes=25)
 add('오늘의 약속', ul('자료는 직접 쓴 것, 공개된 것, 허락받은 것만. 실제 이름과 학번은 넣지 않기', 'AI가 바꾼 줄은 내가 설명할 수 있을 때만 커밋', '막히면 혼자 10분, 옆 팀과 5분, 그다음 강사', '유료 도구를 쓰지 않아도 모든 단계 완료 가능', '빡빡한 하루. 대신 일찍 끝남. 3주만 같이 버텨 보기'),
     sub='서너 명이 한 팀, 저장소는 팀에 하나', rail='평가와의 관계|데모의 상은 재미. 성적은 실행 기록과 과정으로', key='kickoff', minutes=25)
+add('해커톤에서 가져온 것, 바꾼 것', '<div class="two"><div><h3>가져온 것</h3>' + ul('시간 제한과 마감', '팀과 역할', '마지막의 데모') + '</div><div><h3>바꾼 것</h3>' + ul('순위와 심사 → 기준 문제 통과', '빈 화면 → 같은 시작 코드', '경쟁하는 옆 팀 → 서로 부숴 주는 검사자', '끝나면 버림 → 다음 주에 이어서') + '</div></div>',
+    sub='속도와 마감은 그대로, 순위와 발표 경쟁은 뺌', rail='오늘의 승부|옆 팀보다 잘하기가 아니라, 아침의 우리보다 덜 틀리기', key='kickoff', minutes=25)
 add('팀으로 일하는 법', table(('담당', '맡는 파일', '에이전트에게 맡기는 말'), *[(a, f'<code>{b}</code>', f'“{c}”') for a, b, c in ROLES]),
     sub='에이전트끼리는 대화를 나누지 않음. 팀이 함께 보는 것은 저장소 하나', rail='돌아가며|스프린트마다 담당을 한 칸씩. 세 명이면 도구와 화면을 한 사람이', key='kickoff', minutes=25)
 add('시연: 빈 폴더에서 첫 실행까지', code('''python3 check.py
@@ -47,6 +49,19 @@ add('필수 세 가지, 고르는 두 가지', '<div class="two"><div><h3>모두
     sub='선택은 한 사람이 하나씩, 끝나면 서로 보여 주기', rail='통과 기준|옆 사람이 내 화면을 내 도움 없이 켬', key='env', minutes=40)
 ask('problem', '이름을 댈 수 있는 한 사람, 그 사람이 마지막으로 겪은 때', '지금 쓰는 방법과 거기에 드는 시간', '오늘 열어 본 문서 5건으로 답할 수 있음', rail='짝 인터뷰|5분씩 두 번. 서비스 이야기는 하지 않기')
 add('인터뷰에서 묻는 것', ul('마지막으로 이 일을 한 게 언제예요?', '그때 처음부터 끝까지 어떻게 했어요?', '어디서 멈췄거나 다시 했어요?', '안 되면 지금은 어떻게 해요?'), sub='“이런 서비스가 있으면 쓸래요?”는 묻지 않기', rail='후보 고르기|자료가 손에 있는 후보부터', key='problem', minutes=10)
+def cards(*items): return '<div class="cards">' + ''.join(f'<div class="card"><small>{a}</small><b>{b}</b><span>{c}</span></div>' for a, b, c in items) + '</div>'
+add('요즘 국내 해커톤에서 상을 받은 것들', cards(('LG헬로비전 사내 해커톤 · 대상', '인사이트 레이더', '상품별 수요 변화와 마케팅 정보를 요약'), ('NAIS AI 해커톤 · 대상', 'Project Neumann', '연구 평가 이력으로 과제를 미리 점검'), ('SK AI 해커톤 · 대상', 'SynthOS', '반복 실험의 계획부터 최적화까지'), ('EBS 해커톤 · 최우수', 'TOPIK 3D AI 튜터', '외국인 학습자를 위한 한국어 튜터'), ('청도 바이브코딩 해커톤 · 최우수', '하루설계', '할 일을 붙여 넣으면 하루 시간표로'), ('5개 대학 연합 해커톤 · 대상', 'Trail', '교육과정을 근거로 학업 설계')),
+    sub='2026년 보도 기준. 이름은 달라도 하는 일은 비슷함', rail='공통점|쓸 사람이 분명하고, 덜어 주는 일이 하나', key='problem', minutes=5)
+add('AI를 어디까지 쓸지, 세 단계', '<div class="stair"><div><small>0단계</small><b>AI 없이</b><span>낱말 검색, 정해진 양식, 규칙, 체크리스트</span><em>답이 문서에 그대로 있을 때</em></div><div><small>1단계</small><b>AI가 돕고 사람이 정함</b><span>요약, 분류, 초안을 AI가 만들고 사람이 확인</span><em>글이 길고 표현이 제각각일 때</em></div><div><small>2단계</small><b>에이전트</b><span>여러 단계를 스스로 고르고 도구를 씀. 바꾸는 일은 승인을 받음</span><em>상황에 따라 순서가 달라질 때</em></div></div>',
+    sub='0단계에서 시작해 필요한 곳만 올리기. V01 장 2의 규칙, Workflow, Agent', rail='좋은 포트폴리오|AI 없이 여기까지, 넣으니 이만큼. 숫자로 비교', key='problem', minutes=5)
+add('스쿼드로 만들기 좋은 프로젝트 1–6', cards(('1 · 가장 무난', '고객 문의 응대 데스크', '정책 문서로 답하고, 모르면 상담원에게'), ('2 · 어느 회사나 필요', '사내 문서 검색과 온보딩', '흩어진 규정에서 출처와 함께 답 찾기'), ('3 · 기획·디자인 중심', '고객 의견 분류와 요약', '리뷰를 주제별로 나누고 이번 주 불만 보기'), ('4 · AI 없이도 끝까지', '회의록에서 결정과 할 일', '결정, 담당, 기한을 뽑아 목록으로'), ('5 · 내가 바로 씀', '채용 공고 분석과 지원 준비', '요구 역량을 뽑아 내 경험과 맞춰 보기'), ('6 · 개발 중심', '예약과 일정 조율', '가능한 시간을 찾고, 승인받고 예약')),
+    sub='기획, 디자인, 개발 모두에게 실제로 할 일이 있는 순서', rail='고르는 법|쓸 사람의 이름을 댈 수 있는 것부터', key='problem', minutes=5)
+add('스쿼드로 만들기 좋은 프로젝트 7–12', cards(('7 · 커머스', '상품 상세 만들기와 검수', '초안을 쓰고 금지 표현과 빠진 항목 검사'), ('8 · 개발 중심', '장애 대응 안내', '오류 문장에서 대응 절차와 근거 찾기'), ('9 · 오늘의 관문을 제품으로', '코드 변경 요약과 검토 준비', '바뀐 내용을 요약하고 물을 것 뽑기'), ('10 · 디자인 주도', '화면 문구 검수', '문구가 가이드에 맞는지 보고 고쳐 제안'), ('11 · 기업 대상 사업', '제안서 초안', '요구서의 항목마다 근거 있는 답 쓰기'), ('12 · 규정으로 판정', '지출 규정 확인', '해당 조항을 찾아 가능, 불가, 확인 필요')),
+    sub='자세한 내용은 저장소의 주제-도움.md', rail='하지 않는 것|사람을 평가하거나 합격, 대출, 진단을 정하는 기능', key='problem', minutes=5)
+add('우리 팀이라면', table(('팀의 상황', '권하는 프로젝트'), ('처음이고 무난하게', '1. 고객 문의 응대 데스크'), ('기획자, 디자이너가 많음', '3. 고객 의견 분류, 10. 화면 문구 검수'), ('개발자가 많음', '6. 예약과 일정 조율, 9. 코드 변경 요약'), ('유료 도구가 없음', '4. 회의록에서 결정과 할 일 (양식 방식부터)'), ('내가 바로 쓰고 싶음', '5. 채용 공고 분석과 지원 준비')),
+    sub='목록에 없는 주제도 좋음. 인터뷰에서 나온 것이 먼저', rail='하나만 고른다면|1번. 3주 동안 답하기, 넘기기, 승인으로 키우기 좋음', key='problem', minutes=5)
+add('영상에서 배운 것이 제품에서는', table(('영상', '개념', '제품에서 하는 일'), ('V01 장 2', '규칙, Workflow, Agent', 'AI를 어디까지 쓸지 정하기'), ('V02 장 2', '출력 계약', '화면이 믿고 쓰는 결과 만들기'), ('V02 장 3', '기준 문제', '고친 뒤 나빠지지 않았는지 확인'), ('V03 장 1', '검색과 출처', '답이 맞는지 쓰는 사람이 확인'), ('V03 장 2', '상태와 기억', '무엇을 저장하고 지울지 정하기'), ('V03 장 3', '도구 계약과 제한', '바꾸는 일의 승인과 멈춤')),
+    sub='어느 프로젝트를 골라도 여섯 가지가 모두 쓰임', rail='이제 정하기|후보 정하기 표로. 문서가 없는 후보는 내려놓기', key='problem', minutes=5)
 ask('s1', '답 옆에 문서의 문장이 그대로 보임', '모르는 것은 모른다고 함', '답의 모양이 정해져 있어 어긋나면 걸러짐', rail='첫 10분|my_docs와 my_service.json만 바꾸고 바로 실행')
 add('점심', '', sub=f'{T["lunch"]["end"]}에 시연으로 시작', rail='켜 두기|서버는 꺼도 됨. 커밋은 하고 가기', key='lunch', minutes=60, dark=True)
 add('시연: 첫 번째 가설은 틀렸음', ul('증상: “카메라 며칠까지?”에 2025년 공지로 답함', '가설 1: 새 문서를 먼저 보게 하자 → 여전히 실패', '확인: 검색 점수를 열어 봄. 새 공지는 0.26점으로 목록에 없음', '가설 2: “빌리다”와 “대여”가 다른 낱말 → 바꿔 찾기'), sub='고치기 전에 실패하는 기준 문제부터', rail='배울 점|에이전트의 첫 답도 가설. 숫자로 확인', key='live', minutes=15)
@@ -63,6 +78,7 @@ add('시연: 승인과 기록', code('''python3 -m service.ask "메모: 12월 30
 python3 -m service.ask "장학금 서류" --max-steps 1
 [step_limit] 정해진 단계 안에 끝내지 못해 멈췄습니다.'''), sub='멈춘 것도 제대로 된 결과', rail='남기기|잘 된 기록 1건, 멈춘 기록 1건', key='s3', minutes=8)
 add('새 기능 없이 다듬기', ul('옆 팀이 README만 보고 켜 보기', '기준 문제 5개 이상, 마지막 실행 결과 확인', '부수기에서 나온 실패와 고친 것 적기', 'Roadmap v0.1과 만들지 않을 것', '커밋. 시연 한 번 연습'), sub=f"{T['freeze']['start']}–{T['freeze']['end']} / 워크북 10쪽", rail='멈추는 시각|' + STOP + '부터 코드 고치지 않기', key='freeze', minutes=25)
+add('포트폴리오에 남길 네 가지', ul('누가 무엇을 덜 하게 되는지 한 문장과, 그것을 잰 숫자', 'AI 없이 만든 결과와 AI를 넣은 결과의 비교', '조용히 틀렸던 사례 하나와, 원인을 찾아 고친 과정', 'AI에게 맡긴 것과 사람이 확인한 것의 구분'), sub='역할과 관계없이, 면접에서 설명할 거리가 됨', rail='어디에 적나|RECORD.md. 오늘 적어 두면 3주 뒤에 그대로 씀', key='freeze', minutes=25)
 ask('demo', '쓸 사람이 겪은 장면에서 시작', '화면에서 한 번에 끝까지', '틀렸던 질문 하나와 고친 과정, 아직 안 되는 것', rail='한 팀 3분|시연 90초, 실패 60초, 질문 30초', label='3분에 담을 것')
 add('한 팀에 3분', ul('시연 90초: 쓸 사람의 장면 → 한 바퀴', '실패 60초: 어떤 질문에 틀렸고 무엇을 바꿨나', '질문 30초: “이 답이 틀리면 쓰는 사람이 어떻게 알아요?”'), sub='보는 팀은 카드에 한 줄: 내일 내가 쓸 이유, 또는 못 쓸 이유', rail='타이머|T로 시작, 팀이 바뀌면 R', key='demo', minutes=3)
 add('오늘 하나만 남긴다면', ul('처음 생각과 가장 달라진 것 하나', 'AI에게 맡기지 말걸 그랬던 것 하나', '1월 2일까지 가장 먼저 할 일 하나'), sub='RECORD.md에 적고 마지막 커밋', rail='제출|LMS 공지대로. 개인정보와 키가 없는지 한 번 더', key='retro', minutes=10)
@@ -70,6 +86,8 @@ add('다음 이야기', ul('12월 28일 V04: 오늘의 Thesis를 2-Pager와 PRD�
 
 css = '''
 code{font:500 .9em ui-monospace,Menlo,Consolas,monospace;letter-spacing:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.card{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:8px;padding:34px 32px 38px;min-height:268px}.card small,.stair small{display:block;font-style:normal;font-size:23px;font-weight:700;color:var(--accent);margin-bottom:14px}.card b,.stair b{display:block;font-size:37px;line-height:1.3}.card span,.stair span{display:block;font-size:27px;line-height:1.45;color:var(--muted);margin-top:14px}
+.stair{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:end}.stair div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:8px;padding:28px}.stair div:nth-child(1){min-height:300px}.stair div:nth-child(2){min-height:400px}.stair div:nth-child(3){min-height:500px}.stair em{display:block;font-style:normal;font-size:26px;line-height:1.45;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 @font-face{font-family:Lecture;src:url(PretendardVariable.woff2) format('woff2');font-weight:100 900}
 :root{--accent:#275fdb;--ink:#101c2e;--muted:#536278;--paper:#f5f7fb;--surface:#e9eef6;--line:#ccd5e3}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#000}

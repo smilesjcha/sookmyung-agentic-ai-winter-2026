@@ -31,6 +31,8 @@ same('오전 09:00–11:30, 오후 12:30 시작', [T['s1']['end'], T['lunch']['s
 flow = re.findall(r'<b>(\d\d:\d\d)</b><span>([^<]+)</span>', text['강사화면'])
 same('화면 3의 시작 시각과 순서', flow, [(r['start'], r['name']) for r in R])
 slides = text['강사화면'].split('<section ')[1:]
+titles_early = [plain(re.search(r'<h1>(.*?)</h1>', s).group(1)) for s in slides]
+same('화면은 34장', len(slides), 34)
 heads = [re.search(r'1주차 실습 · (\d\d:\d\d)–(\d\d:\d\d) ([^<]+)</div>', s).groups() for s in slides]
 same('화면 머리글의 순서', list(dict.fromkeys(heads)), [(r['start'], r['end'], r['name']) for r in R])
 timers = [(i, h, *re.search(r'data-kind="(\w+)" data-min="(\d+)" data-id="([^"]+)"', s).groups()) for i, (h, s) in enumerate(zip(heads, slides), 1) if 'data-min' in s]
@@ -60,6 +62,7 @@ same('워크북 하루의 흐름', table, [(r['start'], r['end'], r['name']) for
 whens = list(dict.fromkeys(re.findall(r'<p class="when">(\d\d:\d\d)–(\d\d:\d\d)</p>', text['학생-워크북'])))
 same('워크북 쪽 머리글의 시각과 순서', whens, [(T[k]['start'], T[k]['end']) for k in ('env', 'problem', 's1', 's2', 'break', 's3', 'freeze')])
 same('워크북 쉬는 시간과 점심 안내', f"쉬는 시간 {RESTS[0]['start']}부터 10분. 화장실과 물은 언제든 자유롭게 다녀옵니다. 점심 {T['lunch']['start']}–{T['lunch']['end']}. 수업은 400분" in text['학생-워크북'], True)
+same('화면 13과 18이 사례와 개념 화면', [titles_early[12], titles_early[17]], ['요즘 국내 해커톤에서 상을 받은 것들', '영상에서 배운 것이 제품에서는'])
 same('담당 네 가지와 맡는 파일이 화면, 진행안, 워크북에 모두 있음', [all(f'<td>{a}</td><td><code>{b}</code></td>' in x for a, b, _ in ROLES) for x in text.values()], [True] * 3)
 gate = ['service.evaluate', 'unittest discover -s tests', '이 줄은 왜 있어요?']
 same('합치기 관문 세 가지가 화면과 워크북에 있음', [all(g in plain(text[n]) for g in gate) for n in ('강사화면', '학생-워크북')], [True] * 2)
@@ -75,7 +78,11 @@ for name, body in text.items():
     same(f'{name} 본문에 시간표 밖의 시각 없음', sorted(found), [])
 
 # 구간 안쪽의 분
-part = {h[2]: int(m) for _, h, kind, m, _ in timers if kind == 'part'}
+part = {}
+for _, h, kind, m, _ in timers:
+    if kind == 'part':
+        part.setdefault(h[2], int(m))  # 구간의 첫 부분 타이머
+same('문제 마켓의 사례 화면은 5분, 진행안의 13–18분과 같음', [sorted({int(m) for _, h, kind, m, _ in timers if kind == 'part' and h[2] == T['problem']['name']}), ('13–18', '화면 13–18') == re.search(r'<td>(13–18)</td><td>(화면 13–18)', text['강사-진행안']).groups()], [[5, 10], True])
 guide = {name: [int(b) - int(a) for a, b in re.findall(r'<td>(\d+)–(\d+)</td>', body)] for _, _, _, name, body in parts}
 same('부분 타이머 = 진행안의 해당 단계', [part[T['kickoff']['name']], part[T['s3']['name']]], [guide[T['kickoff']['name']][1], guide[T['s3']['name']][0]])
 same('문제 마켓 인터뷰 10분(5분씩 두 번)', [part[T['problem']['name']], '5분씩 두 번' in text['강사화면'], '5분씩 두 번' in text['강사-진행안'], '5분씩 두 번' in text['학생-워크북']], [10, True, True, True])
@@ -86,7 +93,7 @@ same('데모 구간 안에 10팀이 들어감', 10 * part[T['demo']['name']] <= 
 
 # 서로 가리키는 쪽 번호
 titles = [plain(re.search(r'<h1>(.*?)</h1>', s).group(1)) for s in slides]
-for n, title in {7: '시연: 빈 폴더에서 첫 실행까지', 14: '시연: 첫 번째 가설은 틀렸음', 17: '합치기 관문', 21: '시연: 승인과 기록', 24: '한 팀에 3분'}.items():
+for n, title in {8: '시연: 빈 폴더에서 첫 실행까지', 21: '시연: 첫 번째 가설은 틀렸음', 24: '합치기 관문', 28: '시연: 승인과 기록', 30: '포트폴리오에 남길 네 가지', 32: '한 팀에 3분'}.items():
     same(f'진행안이 가리키는 화면 {n}', [titles[n - 1], bool(re.search(rf'화면 {n}(?!\d)', text['강사-진행안']))], [title, True])
 stale = {n: re.findall(r'18:00|540분|저녁 6시|한 팀 4분|팀마다 4분|점심 제외|17:00|480분|오후 5시|정비|저장소는 각자|두세 명', plain(x)) for n, x in text.items()}
 same('예전 편성의 문구가 남지 않음', stale, {n: [] for n in text})
