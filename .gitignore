@@ -13,3 +13,7 @@ node_modules/
 .codex_tmp/
 *_preview.png
 *.inspect.ndjson
+
+# 수업에서만 쓰는 기사 사진과 그 사진이 들어간 화면
+labs/l1-1226/materials/수업용-사진/
+labs/l1-1226/materials/강사화면-수업용.*

@@ -137,5 +137,16 @@ addEventListener('keydown',(e)=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const 
 addEventListener('click',(e)=>{const t=e.target.closest('.time');if(t)toggle();else go(at+(e.clientX<innerWidth/4?-1:1))});
 addEventListener('resize',fit);addEventListener('hashchange',()=>go((+location.hash.slice(1)||1)-1));fit();go(at);
 '''
-(OUT / '강사화면.html').write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1주차 토요일 실습 · 강사 화면</title><style>{css}</style></head><body><div id="stage">{"".join(parts)}</div><script>{js}</script></body></html>', encoding='utf-8')
+PAGE = (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1주차 토요일 실습 · 강사 화면</title><style>{css}</style></head><body><div id="stage">{"".join(parts)}</div><script>{js}</script></body></html>')
+(OUT / '강사화면.html').write_text(PAGE, encoding='utf-8')
+# 수업용: 수업용-사진/ 폴더가 있으면 사례 카드에 기사 사진을 넣은 화면을 따로 만듭니다. 이 폴더와 수업용 화면은 저장소에 올리지 않습니다.
+PHOTOS = {'LG헬로비전': ('lg', '네이트 뉴스'), 'NAIS': ('nais', '전자신문'), 'SK AI': ('sk', 'KPI뉴스'), 'EBS': ('ebs', '아시아엔'), '청도': ('cheongdo', '중부뉴스통신'), '5개 대학': ('univ', '뉴스타운')}
+if all((OUT / '수업용-사진' / f'{f}.jpg').exists() for f, _ in PHOTOS.values()):
+    local = PAGE.replace('</style>', '.cards:has(.photo){gap:18px 26px}.card.photo{padding:0 0 16px;min-height:0;overflow:hidden}.card.photo figure{margin:0 0 12px;position:relative;height:160px}.card.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}.card.photo figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;padding:3px 10px}.card.photo small,.card.photo b,.card.photo span{padding:0 28px}.card.photo small{margin-bottom:4px}.card.photo b{font-size:32px}.card.photo span{font-size:24px;margin-top:4px}</style>', 1)
+    for k, (f, who) in PHOTOS.items():
+        old = f'<div class="card"><small>{k}'
+        assert local.count(old) == 1, k
+        local = local.replace(old, f'<div class="card photo"><figure><img src="수업용-사진/{f}.jpg" alt=""><figcaption>사진: {who}</figcaption></figure><small>{k}')
+    (OUT / '강사화면-수업용.html').write_text(local.replace('2026년 보도 기준. 이름은 달라도 하는 일은 비슷함', '2026년 보도 기준. 사진은 각 기사에 실린 행사 장면'), encoding='utf-8')
+    print('수업용 화면도 만듦')
 print(len(slides), '장')
