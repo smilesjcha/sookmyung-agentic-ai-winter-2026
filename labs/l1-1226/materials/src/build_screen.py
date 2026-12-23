@@ -147,6 +147,6 @@ if all((OUT / '수업용-사진' / f'{f}.jpg').exists() for f, _ in PHOTOS.value
         old = f'<div class="card"><small>{k}'
         assert local.count(old) == 1, k
         local = local.replace(old, f'<div class="card photo"><figure><img src="수업용-사진/{f}.jpg" alt=""><figcaption>사진: {who}</figcaption></figure><small>{k}')
-    (OUT / '강사화면-수업용.html').write_text(local.replace('2026년 보도 기준. 이름은 달라도 하는 일은 비슷함', '2026년 보도 기준. 사진은 각 기사에 실린 행사 장면'), encoding='utf-8')
+    (OUT / '강사화면-수업용.html').write_text(local.replace('2026년 보도 기준. 이름은 달라도 하는 일은 비슷함', '2026년 보도 기준. 사진은 시상식 장면일 뿐, 볼 것은 어떤 주제가 상을 받았는지').replace('<span>공통점</span><p>쓸 사람이 분명하고, 덜어 주는 일이 하나</p>', '<span>사진을 보여 주는 이유</span><p>누가 받았는지가 아니라, 어떤 프로젝트 주제가 중심이었는지 보기 위함</p><span style="display:block;margin-top:36px">공통점</span><p>쓸 사람이 분명하고, 덜어 주는 일이 하나</p>', 1), encoding='utf-8')
     print('수업용 화면도 만듦')
 print(len(slides), '장')
