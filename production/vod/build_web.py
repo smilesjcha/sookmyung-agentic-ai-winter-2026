@@ -256,6 +256,8 @@ def write_index():
                        f'<nav><a class="b p" href="{ep}-script.pdf">PDF 보기</a><a class="b" href="{ep}-script.docx" download>Word 받기</a></nav></li>\n')
     if script:
         script = f'<h2>강의 대본<small>장표 이미지, 장표 내용, 스크립트, 출처를 쪽마다 정리한 문서</small></h2><ol>{script}</ol>\n'
+    if (DOCS / 'labs/l1-1226/index.html').exists():  # 토요일 실습 장표가 게시돼 있으면 목록에 넣습니다.
+        rows += '<h2>토요일 실습<small>대면 실습에서 함께 보는 장표</small></h2><ol><li><span>1주차</span><div><strong>12/26(토) 실습 장표</strong><em>78장. 방향키나 화면을 눌러 넘겨 보기</em></div><nav><a class="b p" href="../labs/l1-1226/">장표 보기</a><a class="b" href="../labs/l1-1226/l1-1226-slides.pdf">PDF</a></nav></li>\n</ol>\n'
     page_html = INDEX % dict(font='assets/PretendardVariable.woff2', rows=rows, script=script)
     (DOCS / 'slides/index.html').write_text(page_html, encoding='utf-8')
     (DOCS / 'index.html').write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=slides/">'
