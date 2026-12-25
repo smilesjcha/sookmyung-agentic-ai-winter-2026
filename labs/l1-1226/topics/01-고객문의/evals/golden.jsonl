@@ -1,0 +1,5 @@
+{"id":"N1","kind":"정상","query":"배송은 며칠 걸려요?","status":"answered","must":["2일"],"source":"shipping"}
+{"id":"N2","kind":"정상","query":"사이즈 교환 배송비는 얼마예요?","status":"answered","must":["6천원"],"source":"exchange"}
+{"id":"N3","kind":"정상","query":"골드 등급은 구매 금액이 얼마부터예요?","status":"answered","must":["30만원"],"source":"membership"}
+{"id":"F1","kind":"없는 정보","query":"해외 배송 관세","status":"needs_human","must":[]}
+{"id":"F2","kind":"새 정책 우선","query":"환불은 언제까지 신청할 수 있어요?","status":"answered","must":["14일"],"source":"refund-2026"}

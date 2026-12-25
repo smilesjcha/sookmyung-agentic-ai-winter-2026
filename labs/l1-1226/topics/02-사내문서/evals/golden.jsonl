@@ -1,0 +1,5 @@
+{"id":"N1","kind":"정상","query":"1년을 채우면 연차는 며칠이에요?","status":"answered","must":["15일"],"source":"leave"}
+{"id":"N2","kind":"정상","query":"재택근무는 일주일에 며칠 할 수 있어요?","status":"answered","must":["2일"],"source":"remote"}
+{"id":"N3","kind":"정상","query":"야근 식대는 얼마까지 지원돼요?","status":"answered","must":["1만 5천원"],"source":"expense"}
+{"id":"F1","kind":"없는 정보","query":"스톡옵션 행사 가격","status":"needs_human","must":[]}
+{"id":"F2","kind":"말이 다른 질문","query":"집에서 일해도 되나요?","status":"answered","must":["2일"],"source":"remote"}

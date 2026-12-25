@@ -1,0 +1,5 @@
+{"id":"N1","kind":"정상","query":"회의실은 한 번에 몇 시간까지 쓸 수 있어요?","status":"answered","must":["2시간"],"source":"rules"}
+{"id":"N2","kind":"정상","query":"큰 회의실은 몇 명까지 들어가요?","status":"answered","must":["12명"],"source":"rooms"}
+{"id":"N3","kind":"정상","query":"예약하고 늦으면 어떻게 돼요?","status":"answered","must":["15분"],"source":"noshow"}
+{"id":"F1","kind":"없는 정보","query":"주차장 요금","status":"needs_human","must":[]}
+{"id":"F2","kind":"현황을 읽어야 하는 질문","query":"12월 30일 오후에 큰 회의실이 비어 있어요?","status":"answered","must":["예약이 없습니다"],"source":"schedule-1230"}

@@ -1,0 +1,5 @@
+{"id":"N1","kind":"정상","query":"택배가 늦게 왔어요","status":"answered","must":["배송"],"source":"delivery"}
+{"id":"N2","kind":"정상","query":"빨았더니 색이 빠졌어요","status":"answered","must":["품질"],"source":"quality"}
+{"id":"N3","kind":"정상","query":"쿠폰이 적용되지 않았어요","status":"answered","must":["가격"],"source":"price"}
+{"id":"F1","kind":"없는 정보","query":"앱 로그인 오류","status":"needs_human","must":[]}
+{"id":"F2","kind":"말이 다른 리뷰","query":"일주일 넘게 기다렸는데 소식이 없네요","status":"answered","must":["배송"],"source":"delivery"}
